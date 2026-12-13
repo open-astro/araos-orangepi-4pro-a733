@@ -59,7 +59,7 @@ apt-get update -qq
 apt-get install -y -qq \
     network-manager wpasupplicant polkitd dnsmasq-base nftables iw wireless-regdb \
     ca-certificates curl gnupg \
-    avahi-daemon \
+    avahi-daemon bluez \
     >/dev/null
 
 # ============================================================
@@ -245,6 +245,10 @@ wifi.scan-rand-mac-address=no
 EOF
 
 systemctl enable NetworkManager >/dev/null 2>&1
+# Bluetooth: install BlueZ and enable bluetoothd explicitly rather than rely
+# on the base image's package set and presets. The AIC8800 UART attach
+# (aic8800-bluetooth.service) stays with the Armbian vendor image.
+systemctl enable bluetooth >/dev/null 2>&1 || true
 
 log "WiFi AP configured (SSID: ${AP_SSID}, band ${AP_BAND} ch${AP_CHANNEL}, ${AP_IP})."
 
