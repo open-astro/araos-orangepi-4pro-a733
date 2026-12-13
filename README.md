@@ -46,7 +46,7 @@ card - leave it in.
 
 | Setting | Value |
 |---------|-------|
-| Hostname | `openastro` |
+| Hostname | `openastro` (`openastro.local` via mDNS) |
 | Login | `astro` / `astro` - **change immediately:** `passwd` |
 | WiFi AP | `OpenAstro-XXXX` (2.4 GHz, ch 6, dedicated `ap0` interface), password `12345678` |
 | AP address | `172.24.1.1` (DHCP for clients) |
@@ -56,10 +56,16 @@ card - leave it in.
 `OpenAstro-915D`), applied automatically on first boot so multiple boards in
 the same place each get a unique hotspot name.
 
-Reach it over ethernet (`ssh astro@<ip>`) or by joining the `OpenAstro-XXXX`
-WiFi. The access point starts automatically at every boot, so even if the
-board can't be reached over your network you can always join its hotspot and
-log in at `172.24.1.1`.
+**Connecting**
+
+- **On the hotspot** (`OpenAstro-XXXX`): `ssh astro@172.24.1.1`. This always
+  works: the access point starts automatically at every boot.
+- **On your network** (Ethernet or WiFi): `ssh astro@openastro.local`, or the
+  IP address your router assigned. `.local` names work on macOS, iOS,
+  Windows 10/11 and most Linux desktops.
+- **`openastro.lan`** works only if your router registers device names
+  (OpenWrt and GL.iNet do; many routers do not).
+- **If you change the hostname**, use `<new-name>.local`.
 
 ### Hotspot band: 2.4 GHz by default, 5 GHz after setting a country
 
