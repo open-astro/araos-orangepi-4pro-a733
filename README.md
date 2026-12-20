@@ -1,8 +1,8 @@
-# OpenAstro for the Orange Pi 4 Pro
+# AraOS for the Orange Pi 4 Pro
 
 <img src="docs/araos-logo.png" alt="AraOS logo" width="240">
 
-OpenAstro OS for the **Orange Pi 4 Pro** (Allwinner A733): an
+AraOS for the **Orange Pi 4 Pro** (Allwinner A733): an
 [Armbian](https://www.armbian.com/)-based **Debian 13 (Trixie)** minimal CLI
 image (no GUI) with a WiFi access point and everything ready for
 [AlpacaBridge](https://github.com/open-astro/AlpacaBridge).
@@ -107,7 +107,7 @@ your LAN, or `http://172.24.1.1:6800` when joined to the hotspot.
 ## Build the image yourself
 
 The release image is built from a stock Armbian *Orange Pi 4 Pro* image plus
-the OpenAstro layer. On an **aarch64** host (an arm64 Debian/Armbian box, or
+the AraOS layer. On an **aarch64** host (an arm64 Debian/Armbian box, or
 the board itself - it's a native chroot, no emulation):
 
 ```bash
@@ -121,7 +121,7 @@ sudo build/build-openastro-image.sh armbian.img.xz images/openastro-orangepi4pro
 
 - [`build/build-openastro-image.sh`](build/build-openastro-image.sh) - customizes
   the Armbian image in a chroot and produces a compressed, flashable `.img.xz`.
-- [`openastro/openastro-setup.sh`](openastro/openastro-setup.sh) - the OpenAstro
+- [`openastro/openastro-setup.sh`](openastro/openastro-setup.sh) - the AraOS
   layer (WiFi AP, baked-in credentials, ZWO udev rule). Idempotent; also
   runnable directly on a booted Armbian board.
 
